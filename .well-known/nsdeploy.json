@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "synomni_chamber",
+      "front_man": "chamber_coordinator",
+      "aliases": [
+        "synomni_chamber",
+        "chamber_coordinator"
+      ],
+      "url": "synomni_chamber"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

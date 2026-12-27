@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "networks": {
+    "synomni_chamber": {}
+  },
+  "peers": {
+    "exports": [
+      {
+        "network": "synomni_chamber",
+        "url": "https://agents.synomni.infinitybuilds.download/synomni_chamber"
+      }
+    ],
+    "imports": [
+      {
+        "network": "little_oven_pizza",
+        "url": "https://pizza.wwaw.org/little_oven_pizza",
+        "label": "Little Oven Pizza (official example)",
+        "consent": "visitor consent card before contact"
+      }
+    ]
+  }
+}

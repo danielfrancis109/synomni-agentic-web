@@ -1,0 +1,85 @@
+{
+  "brand": "Synomni Chamber",
+  "networks": [
+    {
+      "name": "synomni_chamber",
+      "front_man": "chamber_coordinator",
+      "hocon": "./synomni_chamber.network.json",
+      "description": "Ask about Synomni, search its public FAQ, and, only if you opt in with your own token and confirm each step, read your own Synomni context or start a demo conference.",
+      "tags": [
+        "agentified-website",
+        "synomni",
+        "multi-agent"
+      ],
+      "sample_queries": [
+        "What is Synomni, and which AI providers can I connect?",
+        "What can Synomni's conference room do?",
+        "How do I connect ChatGPT, Claude or Grok with my own key?",
+        "Using my Synomni token, retrieve context about my project.",
+        "Ask Little Oven Pizza what it offers.",
+        "Can you delete my Synomni account or change my billing?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://pizza.wwaw.org"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "synomni_chamber",
+    "front_man": "chamber_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#4c3bcf"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "synomni_chamber",
+        "front_man": "chamber_coordinator",
+        "aliases": [
+          "synomni_chamber",
+          "chamber_coordinator"
+        ],
+        "url": "synomni_chamber"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_synomni_public_state",
+      "search_public_docs",
+      "connect_synomni_token",
+      "retrieve_context",
+      "start_demo_conference"
+    ]
+  }
+}
