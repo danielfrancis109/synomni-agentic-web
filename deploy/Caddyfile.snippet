@@ -1,0 +1,40 @@
+# Ready-to-apply Caddy snippet for the Synomni open agentic website.
+# NOT APPLIED. Add it to the IONOS VPS Caddyfile only after the owner approves the subdomain
+# and the DNS record. It serves only static files from the site folder and does not
+# change any other site block.
+#
+# Before use: copy the contents of this repository (without .git, tests/ and deploy/) to
+# /opt/synomni-agentic-web/current on the VPS.
+
+agents.synomni.infinitybuilds.download {
+	root * /opt/synomni-agentic-web/current
+	encode gzip
+
+	# Public agent files that other agentic sites fetch cross-origin.
+	@public_agent_files path /agent-manifest.json /synomni_chamber.network.json /links.json /agent-mcp.json /.well-known/nsdeploy.json /.well-known/nsdeploy-agent.json /bridge/agent-manifest.json
+	header @public_agent_files {
+		Access-Control-Allow-Origin *
+		Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+		Access-Control-Allow-Headers "Content-Type"
+		Cache-Control "no-cache"
+	}
+
+	# The sandbox worker runs coded tools in isolation.
+	header /runtime/sandbox-worker.js Content-Security-Policy "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'"
+
+	# Other agent sites load the action bridge in a hidden frame, so bridge/ must stay
+	# frameable: no X-Frame-Options and no frame-ancestors on it.
+	@not_bridge not path /bridge/*
+	header @not_bridge X-Frame-Options SAMEORIGIN
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://eu.api.otari.ai https://api.openai.com https://openrouter.ai https://api.anthropic.com https://synomni.infinitybuilds.download https://pizza.wwaw.org; frame-src 'self' https://pizza.wwaw.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'"
+	}
+
+	@preflight method OPTIONS
+	respond @preflight 204
+
+	file_server
+}
