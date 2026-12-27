@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Synomni Chamber: Synomni published as an open agentic website. A browser-run agent network with your own AI key.">
+    <meta name="referrer" content="no-referrer">
+    <title>Synomni Chamber · Open Agentic Web</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <p class="eyebrow">Open Agentic Web · InfinityBuilds LLC</p>
+      <h1>Synomni Chamber</h1>
+      <p class="lede">Synomni, published as an open agentic website. A coordinator and two specialists run <strong>in your browser</strong>, on the AI provider and key you choose. Your key goes only to your provider.</p>
+      <nav class="links" aria-label="Public agent files">
+        <a href="agent-manifest.json">agent-manifest.json</a>
+        <a href="synomni_chamber.network.json">synomni_chamber.network.json</a>
+        <a href="links.json">links.json</a>
+        <a href=".well-known/nsdeploy.json">.well-known/nsdeploy.json</a>
+        <a href="https://synomni.infinitybuilds.download">Open Synomni</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="cards" aria-label="The agent network">
+        <article class="card">
+          <h2>Chamber coordinator</h2>
+          <p>Greets you, answers public questions about Synomni, and hands memory or conference requests to a specialist.</p>
+        </article>
+        <article class="card">
+          <h2>Memory specialist</h2>
+          <p>Explains Synomni's memory layer. Reads your own context only if you connect your token and confirm.</p>
+        </article>
+        <article class="card">
+          <h2>Conference specialist</h2>
+          <p>Explains the multi-model conference room. Starts a demo conference only if you connect your token and confirm.</p>
+        </article>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Synomni Chamber</h2>
+        <p>Ask about Synomni, its conference room, memory, or how to bring your own keys.</p>
+        <p class="assistant-note">Your messages, and the page data the assistant reads, go to the LLM provider you choose in the settings below. You confirm anything that contacts Synomni with your token before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still read the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section class="token-panel" aria-labelledby="token-heading">
+        <h2 id="token-heading">Optional: connect your Synomni token</h2>
+        <p>Only needed to read your own Synomni context or start a demo conference in your account. Type your Synomni API token here, never in the chat. It stays in this tab's memory, is never saved, and is forgotten when you close or reload the tab. Each call to Synomni asks you to confirm first.</p>
+        <form id="synomni-token-form" autocomplete="off">
+          <label for="synomni-token">Synomni API token</label>
+          <div class="token-row">
+            <input id="synomni-token" name="synomni-token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your token here">
+            <button id="token-connect" type="button">Connect for this tab</button>
+            <button id="token-forget" type="button" class="secondary">Forget token</button>
+          </div>
+        </form>
+        <p id="token-status" role="status">No Synomni token connected. Public answers work without one.</p>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Public Synomni FAQ</h2>
+        <p>The same public facts the agents use. No user data is on this site.</p>
+        <div id="faq-list"></div>
+      </section>
+
+      <section class="peers" aria-labelledby="peers-heading">
+        <h2 id="peers-heading">Linked agentic sites</h2>
+        <p>This network can ask <a href="https://pizza.wwaw.org/">Little Oven Pizza</a>, an official Open Agentic Web example, after you agree on a consent card. Other agentic sites can find this network at <code>https://agents.synomni.infinitybuilds.download/synomni_chamber</code> and run it in their own visitor's browser. They get only the two public reads this site shares.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Synomni is made by InfinityBuilds LLC. <a href="https://synomni.infinitybuilds.download/support">Support</a> · <a href="https://synomni.infinitybuilds.download/privacy">Privacy</a></p>
+    </footer>
+  </body>
+</html>
